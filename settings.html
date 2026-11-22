@@ -4,31 +4,66 @@
     <head>
         <meta charset="UTF-8">
         <title>Settings</title>
+
+        <style>
+            :root {
+                --borderWidth: 2px;
+                --contentGap: 10px;
+                --contentPadding: 5px;
+            }
+
+            #main {
+                display: flex;
+                gap: 10px;
+            }
+
+            #main * {
+                border: solid black 2px;
+                width: calc(50vw - (var(--contentGap) - var(--borderWidth) * 2) / 2);
+                padding: var(--contentPadding);
+                height: calc(100vh - 30px);
+            }
+
+            #main * * {
+                border: none;
+                width: auto;
+                padding: 0;
+                height: auto;
+            }
+        </style>
     </head>
     <body>
-        
-        <fieldset id="dailyCounterVisibility">
-            <legend>
-                Display daily counter
-            </legend>
 
-            <input type="radio" name="dailyCounterVisibility" value="always" checked>
-            <label>Always</label>
-            <input type="radio" name="dailyCounterVisibility" value="onScan">
-            <label>On QR Scan</label>
-            <input type="radio" name="dailyCounterVisibility" value="never">
-            <label>Never</label>
-        </fieldset>
+        <div id="main">
+            <div>
+                <fieldset id="dailyCounterVisibility">
+                    <legend>
+                        Display daily counter
+                    </legend>
 
-        <br>
+                    <input type="radio" name="dailyCounterVisibility" value="always" checked>
+                    <label>Always</label>
+                    <input type="radio" name="dailyCounterVisibility" value="onScan">
+                    <label>On QR Scan</label>
+                    <input type="radio" name="dailyCounterVisibility" value="never">
+                    <label>Never</label>
+                </fieldset>
 
-        <input type="number" id="setDailyCounter" name="dailyCounterVal">
-        <button id="setDailyCounterButton">Set daily counter</button>
+                <br>
 
-        <br><br>
+                <input type="number" id="setDailyCounter" name="dailyCounterVal" style="border: solid black 1px;">
+                <button id="setDailyCounterButton">Set daily counter</button>
 
-        <input type="checkbox" id="enableUpload">
-        <label>Enable background video upload on display</label>
+                <br><br>
+
+                <input type="checkbox" id="enableUpload">
+                <label>Enable background video upload on display</label>
+            </div>
+
+            <div>
+                <p>bleuggghhhh blubub!!!</p>
+            </div>
+        </div>
 
         <script>
             document.getElementById("dailyCounterVisibility").addEventListener("change", () => {
