@@ -179,7 +179,9 @@
       const numFish = 12;
       const randomness = 30;
 
+      // does this do anything???
       const donationQueue = [];
+
       let fishAnimationRunning = false;
       
       let total;
@@ -269,6 +271,8 @@
 
       function updateFish(newPhoto) {
         fishWrapper.forEach((fihWrapper) => {
+          fihWrapper.querySelector("div.fish").style.backgroundImage = `url("${newPhoto}")`;
+
           const zIndex = Number(fihWrapper.style.zIndex) - 1;
           fihWrapper.style.zIndex = zIndex;
 
@@ -276,10 +280,8 @@
 
           if (zIndex === 0) {
             fihWrapper.style.zIndex = numFish;
-            const fih = fihWrapper.querySelector("div.fish")
-            fih.style.backgroundImage = `url("${newPhoto}")`;
           }
-        })
+        });
       }
       
       async function checkForScan() {
